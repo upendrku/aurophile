@@ -2,6 +2,9 @@
 # Builds the Google Play bundle (.aab), installs Aurophile on the plugged-in phone,
 # and walks you through capturing store screenshots.
 cd "$(dirname "$0")"
+# Run with --no-screenshots to only rebuild the bundle and reinstall.
+SHOTS=1
+[ "$1" = "--no-screenshots" ] && SHOTS=0
 if [ -d "/Applications/Android Studio.app/Contents/jbr/Contents/Home" ]; then
   export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
 else
@@ -36,6 +39,10 @@ if ! "$ADB" install -r "$APK" >> build.log 2>&1; then
 fi
 echo "Installed Aurophile on your phone."
 "$ADB" shell monkey -p com.aurophile.app -c android.intent.category.LAUNCHER 1 > /dev/null 2>&1
+if [ "$SHOTS" = "0" ]; then
+  echo "Skipped screenshots. Tell Claude 'done'."
+  exit 0
+fi
 
 mkdir -p play/screenshots/raw
 echo ""
