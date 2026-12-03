@@ -11,6 +11,10 @@ local.properties
 *.iml
 .DS_Store
 
-# Logs from build.sh and crashlog.sh
+# Google Play upload key and its password: never commit
+signing/
+
+# Logs and raw phone captures from the helper scripts
 build.log
 crash.log
+play/screenshots/raw/

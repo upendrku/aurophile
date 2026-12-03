@@ -1,6 +1,6 @@
-# Aurora Chaser
+# Aurophile
 
-An Android app, designed for the Pixel 11 Pro, that tracks your chance of seeing the aurora in Fairbanks, Alaska, and alerts you ahead of good nights during your trip.
+Aurophile is an Android app, designed for the Pixel 11 Pro, that tracks your chance of seeing the aurora in Fairbanks, Alaska, and alerts you ahead of good nights during your trip.
 
 ## Download
 
@@ -44,7 +44,7 @@ bash build.sh
    - Ring through Do Not Disturb
    - Unrestricted battery (keeps the overnight checks running)
 4. Use **Test your alerts** to hear the strong-aurora alarm.
-5. Long-press your home screen → **Widgets** → **Aurora Chaser** to add the widget.
+5. Long-press your home screen → **Widgets** → **Aurophile** to add the widget.
 
 ## Battery and data
 
@@ -68,7 +68,15 @@ For each hour: `activity × time-of-night × clear-sky × darkness × moonlight`
 
 The night's chance is its best 2-hour stretch. The weights are in `domain/ViewingModel.kt` if you want to adjust them.
 
+## Google Play build
+
+`bash play.sh` builds the Play Store bundle (`Aurophile-1.1.aab`) and walks you through capturing store screenshots. It needs the upload key in `signing/`, which is kept on the build machine only and never committed.
+
+## Privacy
+
+Aurophile has no account, ads or tracking. See [PRIVACY.md](PRIVACY.md).
+
 ## Data sources
 
 - NOAA Space Weather Prediction Center: planetary Kp forecast and the OVATION aurora model (free, no key)
-- Open-Meteo: hourly cloud cover and temperature (free, no key)
+- Open-Meteo: hourly cloud cover and temperature (free for non-commercial use, data licensed under CC BY 4.0)

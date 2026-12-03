@@ -53,7 +53,7 @@ import com.aurorafairbanks.app.ui.theme.LocalPalette
 import kotlinx.coroutines.delay
 
 enum class Tab(val label: String, val title: String, val icon: ImageVector) {
-    TONIGHT("Tonight", "Aurora Chaser", Icons.Rounded.NightsStay),
+    TONIGHT("Tonight", "Aurophile", Icons.Rounded.NightsStay),
     FORECAST("3 Nights", "Next 3 nights", Icons.Rounded.CalendarMonth),
     SPOTS("Spots", "Viewing spots", Icons.Rounded.Place),
     PHOTO("Photo", "Photo helper", Icons.Rounded.PhotoCamera),

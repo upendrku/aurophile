@@ -155,11 +155,11 @@ fun SettingsScreen(
                     }
                     PermissionRow(
                         "Ring through Do Not Disturb", Notifier.hasDndAccess(ctx),
-                        "Only used for strong aurora. Find Aurora Chaser in the list and allow it.",
+                        "Only used for strong aurora. Find Aurophile in the list and allow it.",
                     ) { ctx.openSafely(Intent(AndroidSettings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS)) }
                     PermissionRow(
                         "Unrestricted battery", isIgnoringBatteryOptimizations(ctx),
-                        "Keeps the 15-minute live checks running overnight. Set Aurora Chaser to Unrestricted.",
+                        "Keeps the 15-minute live checks running overnight. Set Aurophile to Unrestricted.",
                     ) { ctx.openSafely(Intent(AndroidSettings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)) }
                 }
             }
@@ -207,9 +207,18 @@ fun SettingsScreen(
                 SectionLabel("About the data")
                 Spacer(Modifier.height(6.dp))
                 Text(
-                    "Aurora activity: NOAA Space Weather Prediction Center (3-day Kp forecast and OVATION live model). Clouds and temperature: Open-Meteo. Sun and moon positions are calculated on your phone. All times are Alaska time.",
+                    "Aurora activity: NOAA Space Weather Prediction Center (3-day Kp forecast and OVATION live model). Clouds and temperature: weather data by Open-Meteo.com, licensed under CC BY 4.0. Sun and moon positions are calculated on your phone. All times are Alaska time.",
                     style = MaterialTheme.typography.bodyMedium, color = p.textDim,
                 )
+                Spacer(Modifier.height(4.dp))
+                Text(
+                    "Aurophile has no account, no ads and no tracking. Your trip dates and settings stay on this phone.",
+                    style = MaterialTheme.typography.bodyMedium, color = p.textDim,
+                )
+                Row {
+                    TextButton(onClick = { ctx.openSafely(Intent(Intent.ACTION_VIEW, Uri.parse(PRIVACY_URL))) }) { Text("Privacy policy") }
+                    TextButton(onClick = { ctx.openSafely(Intent(Intent.ACTION_VIEW, Uri.parse(SOURCE_URL))) }) { Text("Source code") }
+                }
             }
         }
     }
@@ -242,6 +251,9 @@ fun SettingsScreen(
         }
     }
 }
+
+private const val PRIVACY_URL = "https://github.com/upendrku/aurophile/blob/main/PRIVACY.md"
+private const val SOURCE_URL = "https://github.com/upendrku/aurophile"
 
 private fun LocalDate.toPickerMillis(): Long = atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli()
 private fun Long.toLocalDate(): LocalDate = Instant.ofEpochMilli(this).atZone(ZoneOffset.UTC).toLocalDate()

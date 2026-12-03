@@ -79,7 +79,7 @@ private fun WidgetContent(night: NightForecast?, now: Nowcast?) {
             .clickable(actionStartActivity<MainActivity>()),
     ) {
         Text(
-            "AURORA CHASER",
+            "AUROPHILE",
             style = TextStyle(color = ColorProvider(TextDim), fontSize = 10.sp, fontWeight = FontWeight.Medium),
         )
         Spacer(GlanceModifier.height(2.dp))

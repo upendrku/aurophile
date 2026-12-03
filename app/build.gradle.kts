@@ -1,3 +1,4 @@
+import java.util.Properties
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
@@ -6,16 +7,33 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
+// Google Play upload key. Lives only on this Mac in signing/ and is never committed.
+val uploadKeyProps: Properties? = rootProject.file("signing/keystore.properties").takeIf { it.exists() }?.let { f ->
+    Properties().apply { f.inputStream().use { load(it) } }
+}
+
 android {
     namespace = "com.aurorafairbanks.app"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.aurorafairbanks.app"
+        applicationId = "com.aurophile.app"
         minSdk = 31
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.1"
+    }
+
+    signingConfigs {
+        uploadKeyProps?.let { p ->
+            create("upload") {
+                storeFile = rootProject.file(p.getProperty("storeFile"))
+                storePassword = p.getProperty("storePassword")
+                keyAlias = p.getProperty("keyAlias")
+                keyPassword = p.getProperty("keyPassword")
+                storeType = "PKCS12"
+            }
+        }
     }
 
     buildTypes {
@@ -26,6 +44,12 @@ android {
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             // Signed with this Mac's debug key so it installs over the test build for personal use.
             signingConfig = signingConfigs.getByName("debug")
+        }
+        // Google Play build (.aab), signed with the upload key; Play re-signs it with the app signing key.
+        create("play") {
+            initWith(getByName("release"))
+            signingConfig = if (uploadKeyProps != null) signingConfigs.getByName("upload") else null
+            matchingFallbacks += listOf("release")
         }
     }
 

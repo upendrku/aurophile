@@ -1,0 +1,33 @@
+Aurophile tells you how likely you are to actually see the northern lights in Fairbanks, Alaska, and alerts you before the good nights.
+
+A Kp number alone doesn't tell you much. Aurophile turns it into real viewing odds by combining:
+• Aurora activity from NOAA's 3-day Kp forecast and live OVATION model
+• Hour-by-hour cloud cover
+• Darkness, from the sun's position
+• Moonlight, and whether the moon is up during the best window
+
+TONIGHT AT A GLANCE
+One clear percentage, the best viewing window, a live "right now" reading after dark, and an hour-by-hour chart.
+
+3-NIGHT OUTLOOK
+Tonight, tomorrow and the night after, each with an hour-by-hour breakdown and a confidence label. Aurophile stops at 3 nights because that's as far as NOAA's official aurora forecast goes.
+
+TRIP ALERTS
+Enter your trip dates and get notified for any night with a decent chance:
+• 3 days ahead
+• The day before
+• The evening of
+• Happening now, checked every 15 minutes after dark
+When a strong aurora is overhead, an optional alarm-style alert can wake you, even through Do Not Disturb.
+
+MADE FOR THE NIGHT
+• Red night-vision mode keeps your eyes adjusted to the dark
+• Home-screen widget with tonight's odds
+• Darker viewing spots around Fairbanks, with one-tap directions
+• Camera settings matched to tonight's sky, including tips for phone night modes
+• All times in Alaska time, wherever you're traveling from
+
+LIGHT ON YOUR PHONE
+No account, no ads, no tracking. Background checks only run around your trip dates, and the app is small and battery-friendly.
+
+Aurora data: NOAA Space Weather Prediction Center. Weather data by Open-Meteo.com (CC BY 4.0).

@@ -14,7 +14,7 @@ object Http {
         (URL(url).openConnection() as HttpURLConnection).apply {
             connectTimeout = 15_000
             readTimeout = 30_000
-            setRequestProperty("User-Agent", "AuroraChaser/1.0 (Android; personal aurora app)")
+            setRequestProperty("User-Agent", "Aurophile/1.1 (Android; aurora forecast app)")
             setRequestProperty("Accept", "application/json")
         }
 
