@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Violet upper curtain -->
+    <path android:pathData="M26,52 C36,34 47,46 57,33 C66,22 74,30 83,24 L83,34 C74,40 66,32 58,44 C48,57 37,46 26,62 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="54"
+                android:endY="62"
+                android:startX="54"
+                android:startY="22"
+                android:type="linear">
+                <item android:color="#00A27BFF" android:offset="0" />
+                <item android:color="#CCA27BFF" android:offset="0.55" />
+                <item android:color="#33A27BFF" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Green main curtain -->
+    <path android:pathData="M22,64 C33,44 45,56 56,42 C66,30 75,40 86,32 L86,48 C75,56 66,46 56,58 C45,71 33,60 22,76 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="54"
+                android:endY="76"
+                android:startX="54"
+                android:startY="30"
+                android:type="linear">
+                <item android:color="#103DFFA8" android:offset="0" />
+                <item android:color="#FF3DFFA8" android:offset="0.6" />
+                <item android:color="#802DE2E6" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Stars -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M37,30m-1.2,0a1.2,1.2 0,1 0,2.4 0a1.2,1.2 0,1 0,-2.4 0" />
+    <path
+        android:fillColor="#CCFFFFFF"
+        android:pathData="M72,48m-0.9,0a0.9,0.9 0,1 0,1.8 0a0.9,0.9 0,1 0,-1.8 0" />
+    <path
+        android:fillColor="#AAFFFFFF"
+        android:pathData="M48,26m-0.8,0a0.8,0.8 0,1 0,1.6 0a0.8,0.8 0,1 0,-1.6 0" />
+
+    <!-- Hills -->
+    <path
+        android:fillColor="#FF050A18"
+        android:pathData="M10,92 L30,74 L41,82 L57,66 L72,80 L82,72 L98,86 L98,108 L10,108 Z" />
+</vector>
